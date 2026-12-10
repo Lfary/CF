@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/sorpresa.css">
+</head>
+<body>
+    <!-- 1. Sobre -->
+    <section id="sobre" class="pantalla">
+        <a class="sobre" href="#carta" aria-label="Abrir la carta">
+            <span class="hoja">Te escribí algo ♡</span>
+            <span class="frente"></span>
+        </a>
+        <p>Para ti ♡</p>
+    </section>
+
+    <!-- 2. Carta -->
+    <section id="carta" class="pantalla">
+        <h1>Una carta para ti</h1>
+        <p class="papel">Aquí va tu carta.</p>
+        <a href="#recuerdos">Seguir ➜</a>
+    </section>
+
+    <!-- 3. Recuerdos -->
+    <section id="recuerdos" class="pantalla">
+        <h1>Nuestros recuerdos</h1>
+        <div class="polaroids">
+            <figure><img src="../fotos/f1.jpeg" alt="foto1"><figcaption>El día que...</figcaption></figure>
+            <figure><img src="../fotos/f2.jpeg" alt="foto2"><figcaption>El día que...</figcaption></figure>
+            <figure><img src="../fotos/f3.jpeg" alt="foto3"><figcaption>El día que...</figcaption></figure>
+            <figure><img src="../fotos/f4.jpeg" alt="foto4"><figcaption>El día que...</figcaption></figure>
+        </div>
+        <a href="#cancion">Seguir ➜</a>
+    </section>
+
+    <!-- 4. Canción -->
+    <section id="cancion" class="pantalla">
+        <h1>Nuestra canción</h1>
+        <audio id="musica" controls src="../musica/cancion.mp3"></audio>
+        <a href="#final">Seguir ➜</a>
+    </section>
+
+    <!-- 5. Final -->
+    <section id="final" class="pantalla">
+        <p class="tequiero">Te quiero</p>
+        <a href="#sobre">Volver a empezar</a>
+    </section>
+
+    <script>
+        const sobre = document.querySelector(".sobre");
+
+        sobre.addEventListener("click", (e) => {
+            e.preventDefault();
+            sobre.classList.add("abierto");
+            document.getElementById("musica").play();
+
+            setTimeout(() => {
+                location.hash = "carta";
+                sobre.classList.remove("abierto");
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

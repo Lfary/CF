@@ -10,50 +10,89 @@
 <body>
     <header id="inicio">
         <nav>
-           <a href="./Paginas/scrapbook.html">ScrapBook</a>
-           <a href="./Paginas/planes.html">Planes</a>
-           <a href="./Paginas/peli.html">Peli</a>
+            <a href="./Paginas/scrapbook.html">ScrapBook</a>
+            <a href="./Paginas/planes.html">Planes</a>
+            <a href="./Paginas/peli.html">Peli</a>
         </nav>
     </header>
+
     <main>
-        <!-- Presentación: mensaje de bienvenida y acceso a las otras páginas. -->
+        <!-- Presentación -->
         <section class="portada">
             <h1>꧁✬◦°⋆ 𝐹𝒶𝒾𝓇𝓎 𝓎 𝒞𝒶𝓇𝓁𝒶 ⋆°◦✬꧂</h1>
+
             <svg class="separador" viewBox="0 0 500 20" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M10 10 Q30 -2 50 10 Q30 22 10 10 Z"/>
-        <path d="M450 10 Q470 -2 490 10 Q470 22 450 10 Z"/>
-        <path d="M50 10 H148 M172 10 H225 M275 10 H328 M352 10 H450"/>
-    </g>
-    <g fill="currentColor">
-        <path d="M160 2 Q162 8 168 10 Q162 12 160 18 Q158 12 152 10 Q158 8 160 2 Z"/>
-        <path d="M340 2 Q342 8 348 10 Q342 12 340 18 Q338 12 332 10 Q338 8 340 2 Z"/>
-<g transform="translate(250 10)">
-    <ellipse cy="-5" rx="3.5" ry="5"/>
-    <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(72)"/>
-    <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(144)"/>
-    <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(216)"/>
-    <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(288)"/>
-    <circle r="2.5" fill="#fff5f7"/>
-</g>
-    </g>
-</svg>
+                <g fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M10 10 Q30 -2 50 10 Q30 22 10 10 Z"/>
+                    <path d="M450 10 Q470 -2 490 10 Q470 22 450 10 Z"/>
+                    <path d="M50 10 H148 M172 10 H225 M275 10 H328 M352 10 H450"/>
+                </g>
+                <g fill="currentColor">
+                    <path d="M160 2 Q162 8 168 10 Q162 12 160 18 Q158 12 152 10 Q158 8 160 2 Z"/>
+                    <path d="M340 2 Q342 8 348 10 Q342 12 340 18 Q338 12 332 10 Q338 8 340 2 Z"/>
+                    <g transform="translate(250 10)">
+                        <ellipse cy="-5" rx="3.5" ry="5"/>
+                        <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(72)"/>
+                        <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(144)"/>
+                        <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(216)"/>
+                        <ellipse cy="-5" rx="3.5" ry="5" transform="rotate(288)"/>
+                        <circle r="2.5" fill="#fff5f7"/>
+                    </g>
+                </g>
+            </svg>
+
             <p>02/04/2026</p>
             <img src="./fotos/carlayfairy.jpeg" alt="foto juntos">
+            <h4>Dos tontos que se aman tontamente</h4>
         </section>
 
-        <!-- Navegación visual: cada im agen se puede pulsar para abrir su destino. -->
+        <!-- Galería: un clic muestra el texto, el segundo lleva a la página -->
         <section>
-            <div>
-            </div>
             <div class="galeria">
-                <a href="./Paginas/peli.html"><img src="./fotos/f1.jpeg" alt="foto1"></a>
-                <a href="./Paginas/planes.html"><img src="./fotos/f2.jpeg" alt="foto2"></a>
-                <a href="./Paginas/scrapbook.html"><img src="./fotos/f3.jpeg" alt="foto3"></a>
-                <a href="./Paginas/sorpresa.html"><img src="./fotos/f4.jpeg" alt="foto4"></a>
+                <div class="foto" tabindex="0">
+                    <a class="enlace" href="./Paginas/peli.html">
+                        <img src="./fotos/f1.jpeg" alt="foto1">
+                    </a>
+                    <a class="info" href="./Paginas/peli.html">
+                        <strong>Peli</strong>
+                        <span>Qué vemos esta noche.</span>
+                        <span>Ir ➜</span>
+                    </a>
+                </div>
+                <div class="foto" tabindex="0">
+                    <a class="enlace" href="./Paginas/planes.html">
+                        <img src="./fotos/f2.jpeg" alt="foto2">
+                    </a>
+                    <a class="info" href="./Paginas/planes.html">
+                        <strong>Planes</strong>
+                        <span>Cosas que queremos hacer juntos.</span>
+                        <span>Ir ➜</span>
+                    </a>
+                </div>
+                <div class="foto" tabindex="0">
+                    <a class="enlace" href="./Paginas/scrapbook.html">
+                        <img src="./fotos/f3.jpeg" alt="foto3">
+                    </a>
+                    <a class="info" href="./Paginas/scrapbook.html">
+                        <strong>ScrapBook</strong>
+                        <span>Nuestros recuerdos en un álbum.</span>
+                        <span>Ir ➜</span>
+                    </a>
+                </div>
+                <div class="foto" tabindex="0">
+                    <a class="enlace" href="./Paginas/sorpresa.html">
+                        <img src="./fotos/f4.jpeg" alt="foto4">
+                    </a>
+                    <a class="info" href="./Paginas/sorpresa.html">
+                        <strong>Sorpresa</strong>
+                        <span>Entra y descúbrelo.</span>
+                        <span>Ir ➜</span>
+                    </a>
+                </div>
             </div>
-            </section>
-     </main>
+        </section>
+    </main>
+
     <footer>
         <a href="#inicio">Volver al inicio ↑</a>
     </footer>

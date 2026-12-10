@@ -5,7 +5,9 @@ body {
   background: #fff5f7;
   color: #4a2c35;
 }
-nav, footer{
+
+/* Menú y pie */
+nav, footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -21,13 +23,13 @@ nav a, footer a {
 nav a:hover {
   color: #4a2c35;
 }
-.portada {
 
+/* Portada */
+.portada {
   box-sizing: border-box;
   padding: 2rem 1rem 1rem;
   display: flex;
   flex-direction: column;
-
   align-items: center;
   gap: 1rem;
 }
@@ -49,22 +51,25 @@ nav a:hover {
   border-radius: 10px;
 }
 
+.separador {
+  width: 100%;
+  max-width: 500px;
+  color: #a8456b;
+  margin-top: -1rem;
+}
+
+/* Cinta de fotos */
 .galeria {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
   box-sizing: border-box;
-  width: min(900px, 94%);
+  width: min(320px, 85%);
   margin: 2rem auto;
   border: 40px solid transparent;
   border-image: url("encaje.svg") 60 fill round;
   filter: drop-shadow(0 3px 6px rgba(120, 40, 70, 0.45));
   transform: rotate(-2deg);
-  
-}
-
-.galeria a {
-  flex: 1;
 }
 
 .galeria img {
@@ -73,24 +78,78 @@ nav a:hover {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+.foto {
+  position: relative;
+}
+
+.enlace {
+  display: block;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.4s;
+}
+
+.info {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  background: #fff5f7;
+  color: #4a2c35;
+  text-decoration: none;
+  visibility: hidden;
+  transition: transform 0.4s, visibility 0.4s;
+}
+
+/* Móvil: la foto se aparta */
+@media (max-width: 899px) {
+  .foto {
+    overflow: hidden;
+  }
+  .info {
+    right: 0;
+    width: 60%;
+  }
+  .foto:focus-within .enlace {
+    transform: translateX(-60%);
+  }
+  .foto:focus-within .info {
+    visibility: visible;
+  }
+}
+
+/* Ordenador: el texto sale por la derecha */
+@media (min-width: 900px) {
+  .info {
+    left: 0;
+    width: 220px;
+  }
+  .foto:focus-within .info {
+    visibility: visible;
+    transform: translateX(290px);
+  }
+  .foto:focus-within .enlace {
+    pointer-events: auto;
+  }
+}
+
 @media (max-width: 600px) {
   .galeria {
     border-width: 20px;
     gap: 3px;
   }
 }
-/* Prueba en vertical */
-.galeria {
-  flex-direction: column;
-  width: min(320px, 85%);
-}
-
-.galeria a {
-  flex: none;
-}
-.separador {
-  width: 100%;
-  max-width: 500px;
-  color: #a8456b;
-  margin-top: -1rem;
+@media (min-width: 900px) {
+  .separador {
+    max-width: 670px;
+    margin-top: -1.5rem;
+  }
 }

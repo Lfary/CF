@@ -1,0 +1,174 @@
+/* General */
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  text-align: center;
+  background: #fff5f7;
+  color: #4a2c35;
+}
+
+.pantalla {
+  display: none;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pantalla:target,
+body:not(:has(.pantalla:target)) #sobre {
+  display: flex;
+  animation: aparecer 1s;
+}
+
+.pantalla a {
+  color: #a8456b;
+  text-decoration: none;
+}
+
+/* Sobre */
+.sobre {
+  position: relative;
+  isolation: isolate;
+  width: min(260px, 70vw);
+  aspect-ratio: 3 / 2;
+  background: #d96f96;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(120, 40, 70, 0.3);
+  animation: latido 1.6s infinite;
+}
+
+/* Solapa */
+.sobre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #ea8caf;
+  border-radius: 8px 8px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform 0.6s, z-index 0s 0.3s;
+}
+
+/* Sello */
+.sobre::after {
+  content: "♥";
+  position: absolute;
+  z-index: 4;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  border-radius: 50%;
+  background: #b0174f;
+  color: white;
+  font-size: 22px;
+  transition: opacity 0.3s;
+}
+
+.hoja {
+  position: absolute;
+  inset: 8%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #b0174f;
+  transition: transform 0.8s 0.6s;
+}
+
+.frente {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #f4a6c0;
+  border-radius: 8px;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.sobre.abierto { animation: none; }
+.sobre.abierto::before { transform: rotateX(180deg); z-index: 0; }
+.sobre.abierto::after { opacity: 0; }
+.sobre.abierto .hoja { transform: translateY(-70%); }
+
+/* Carta */
+.papel {
+  background: white;
+  max-width: 420px;
+  padding: 2rem 1.5rem;
+  line-height: 1.8;
+  box-shadow: 0 6px 18px rgba(120, 40, 70, 0.2);
+}
+
+#carta:target .papel {
+  transform-origin: top;
+  animation: desplegar 1.2s ease both;
+}
+
+/* Recuerdos */
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: min(420px, 100%);
+}
+
+.polaroids figure {
+  margin: 0;
+  background: white;
+  padding: 8px 8px 12px;
+  box-shadow: 0 6px 14px rgba(120, 40, 70, 0.25);
+  transform: rotate(-3deg);
+}
+
+.polaroids figure:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.polaroids img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroids figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* Canción y final */
+audio {
+  width: min(320px, 100%);
+}
+
+.tequiero {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(3rem, 18vw, 6rem);
+  color: #b0174f;
+  animation: latido 1.6s infinite;
+}
+
+/* Animaciones */
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes latido {
+  50% { transform: scale(1.05); }
+}
+
+@keyframes desplegar {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+    opacity: 0;
+  }
+}
